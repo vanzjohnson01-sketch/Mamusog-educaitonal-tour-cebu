@@ -271,6 +271,9 @@ export const days: Day[] = [
   },
 ];
 
+export const educationalTourReflection =
+  "Before the tour, I mostly knew these places from class, so seeing them in person made everything easier to picture. I learned a lot from watching people at work and hearing them talk about what they do every day. I was glad we got to join activities instead of only looking around, and I felt more comfortable asking questions as the tour went on. Being with my classmates also meant we had to listen to each other and work as a team. I hadn't really thought about how much communication goes on behind the scenes at each workplace. I came home with a better idea of these industries and more respect for the people who keep them going.";
+
 export const routeStops: Destination[] = days.flatMap((day) => day.destinations);
 
 export const galleryImages: GalleryImage[] = days.flatMap((day) =>

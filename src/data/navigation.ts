@@ -7,8 +7,8 @@ export const navigationItems = [
   { id: 'route-map', label: 'Route Map' },
   { id: 'gallery', label: 'Gallery' },
   { id: 'video-gallery', label: 'Videos' },
-  { id: 'reflection', label: 'Reflection' },
   { id: 'contact', label: 'Contact' },
+  { id: 'reflection', label: 'Reflection' },
   { id: 'certificate', label: 'Certificate' },
 ] as const;
 

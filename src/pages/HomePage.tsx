@@ -77,8 +77,8 @@ export default function HomePage() {
         <DeferredRouteMap />
         <Gallery />
         <VideoGallery />
-        <Reflection />
         <Contact />
+        <Reflection />
         <CertificateShowcase />
       </main>
       <footer className="border-t border-ink/10">
