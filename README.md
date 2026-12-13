@@ -37,17 +37,22 @@ pnpm build
 pnpm preview
 ```
 
-## Deploy to Railway
+## Deploy to Render
 
-The `Thing/` folder is a standalone Railway deployment bundle. After updating the app, rebuild and refresh its static files:
+The root `render.yaml` configures a Render Static Site. It publishes the prebuilt `Thing/site/` bundle and includes a rewrite for client-side routes. Push the repository to the `main` branch, then in Render choose **New → Blueprint** and connect this repository. Render will create the site and provide its public `onrender.com` URL.
+
+To update the deployed site after changing the app, rebuild and refresh the bundle before pushing:
 
 ```powershell
 pnpm build
 New-Item -ItemType Directory -Force .\Thing\site
 robocopy .\dist .\Thing\site /MIR
+git add .
+git commit -m "Update tour portfolio"
+git push
 ```
 
-In Railway, connect the repository and set the service **Root Directory** to `/Thing`. Railway will build its Dockerfile and serve the site on Railway's assigned port. See [Thing/README.md](./Thing/README.md) for details.
+For manual setup instead of a Blueprint, create a **Static Site** with root directory `Thing`, build command `echo "Using the prebuilt static site"`, and publish directory `site`. Add a rewrite from `/*` to `/index.html` for SPA navigation. See [Thing/README.md](./Thing/README.md) for details.
 
 ## Push your changes to GitHub
 
