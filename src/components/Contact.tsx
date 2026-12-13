@@ -7,8 +7,6 @@ const CONTACT_EMAIL = 'lizandro.mamusog@hcdc.edu.ph';
 const CONTACT_PHONE = '09954218718';
 
 export default function Contact() {
-  const year = new Date().getFullYear();
-
   return (
     <section id="contact" aria-labelledby="contact-title" className="border-t border-ink/10">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-24 md:grid-cols-2 md:items-end md:px-8">
@@ -43,17 +41,6 @@ export default function Contact() {
           </address>
         </Reveal>
       </div>
-
-      <footer className="border-t border-ink/10">
-        <Reveal>
-          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-muted md:flex-row md:items-center md:justify-between md:px-8">
-            <p>© {year} Three-Day Educational Tour</p>
-            <a href="#home" className="animated-underline hover:text-ink focus-visible:outline-2 focus-visible:outline-accent">
-              Back to top
-            </a>
-          </div>
-        </Reveal>
-      </footer>
     </section>
   );
 }

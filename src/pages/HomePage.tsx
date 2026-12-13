@@ -1,10 +1,12 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import BackToTop from '../components/BackToTop';
+import CertificateShowcase from '../components/CertificateShowcase';
 import Contact from '../components/Contact';
 import DaySection from '../components/DaySection';
 import Gallery from '../components/Gallery';
 import Hero from '../components/Hero';
 import Overview from '../components/Overview';
+import Reveal from '../components/Reveal';
 import Reflection from '../components/Reflection';
 import SiteNav from '../components/SiteNav';
 import VideoGallery from '../components/VideoGallery';
@@ -77,7 +79,18 @@ export default function HomePage() {
         <VideoGallery />
         <Reflection />
         <Contact />
+        <CertificateShowcase />
       </main>
+      <footer className="border-t border-ink/10">
+        <Reveal>
+          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-muted md:flex-row md:items-center md:justify-between md:px-8">
+            <p>© {new Date().getFullYear()} Three-Day Educational Tour</p>
+            <a href="#home" className="animated-underline hover:text-ink focus-visible:outline-2 focus-visible:outline-accent">
+              Back to top
+            </a>
+          </div>
+        </Reveal>
+      </footer>
       <BackToTop />
     </>
   );

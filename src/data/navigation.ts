@@ -9,6 +9,7 @@ export const navigationItems = [
   { id: 'video-gallery', label: 'Videos' },
   { id: 'reflection', label: 'Reflection' },
   { id: 'contact', label: 'Contact' },
+  { id: 'certificate', label: 'Certificate' },
 ] as const;
 
 export const sectionIds: string[] = navigationItems.map((item) => item.id);

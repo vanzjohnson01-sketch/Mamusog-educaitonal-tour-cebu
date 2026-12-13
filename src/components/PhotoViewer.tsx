@@ -2,10 +2,16 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { ChevronLeft, ChevronRight, Minus, Plus, RotateCcw, X } from 'lucide-react';
-import type { GalleryImage } from '../data/itinerary';
+
+interface ViewableImage {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+}
 
 interface PhotoViewerProps {
-  photos: readonly GalleryImage[];
+  photos: readonly ViewableImage[];
   initialIndex: number;
   onClose: () => void;
 }
@@ -156,7 +162,7 @@ export default function PhotoViewer({ photos, initialIndex, onClose }: PhotoView
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Photo viewer"
+      aria-label="Image viewer"
       ref={dialogRef}
       className="fixed inset-0 z-[80] flex flex-col bg-ink/95 p-4 text-canvas backdrop-blur-md md:p-8"
     >
@@ -236,7 +242,7 @@ export default function PhotoViewer({ photos, initialIndex, onClose }: PhotoView
         <figcaption className="mt-4 shrink-0 text-center">
           <span className="block text-base font-medium md:text-lg">{activePhoto.caption}</span>
           <span className="mt-1 block text-sm text-canvas/60">
-            {selectedIndex + 1} / {photos.length} · Swipe or use arrow keys to browse
+            {selectedIndex + 1} / {photos.length} · {photos.length > 1 ? 'Swipe or use arrow keys to browse' : 'Use the controls or pinch to zoom'}
           </span>
         </figcaption>
       </figure>

@@ -8,6 +8,7 @@ A responsive educational-tour portfolio documenting a three-day journey through 
 - Itinerary overview and destination details for all three days.
 - Interactive route map, photo galleries, and a video gallery.
 - Full-size photo viewer with zoom and swipe navigation.
+- Certificate showcase with a full-size, zoomable view of the original certificate.
 - Responsive navigation, active section indicators, scroll progress, and back-to-top control.
 - Light sky-blue theme and a saved charcoal-and-silver dark theme.
 - Repeatable scroll reveals, fade-and-zoom photo entrances, swipe-slide photo viewing, spring-smoothed parallax, and subtle hover motion.
