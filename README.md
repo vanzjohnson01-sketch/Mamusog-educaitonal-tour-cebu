@@ -52,7 +52,7 @@ git commit -m "Update tour portfolio"
 git push
 ```
 
-For manual setup instead of a Blueprint, create a **Static Site** with root directory `Thing`, build command `echo "Using the prebuilt static site"`, and publish directory `site`. Add a rewrite from `/*` to `/index.html` for SPA navigation. See [Thing/README.md](./Thing/README.md) for details.
+For manual setup instead of a Blueprint, create a **Static Site** with root directory `Thing`, build command `echo "Using the prebuilt static site"`, and publish directory `site`. Set the environment variable `SKIP_INSTALL_DEPS` to `true`, then add a rewrite from `/*` to `/index.html` for SPA navigation. This skips package installation because the bundle is already built. See [Thing/README.md](./Thing/README.md) for details.
 
 ## Push your changes to GitHub
 
