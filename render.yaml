@@ -4,7 +4,7 @@ services:
     runtime: static
     branch: main
     autoDeployTrigger: commit
-    rootDir: Thing
+    rootDir: "Thing 2"
     buildCommand: echo "Using the prebuilt static site"
     staticPublishPath: site
     envVars:
