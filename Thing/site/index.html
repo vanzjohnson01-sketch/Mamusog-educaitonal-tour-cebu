@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="bg-canvas">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eaf5ff" />
+    <meta
+      name="description"
+      content="Explore a three-day Cebu educational tour through ten stops in technology, hospitality, heritage, and astronomy."
+    />
+    <meta property="og:title" content="Fieldnotes — A Three-Day Educational Tour of Cebu" />
+    <meta
+      property="og:description"
+      content="Visit ten Cebu locations across technology, hospitality, adventure, heritage, and astronomy."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/images/cebu-fieldnotes.svg" />
+    <meta property="og:image:alt" content="Fieldnotes from a three-day educational tour of Cebu" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fieldnotes — A Three-Day Educational Tour of Cebu" />
+    <meta
+      name="twitter:description"
+      content="Explore a three-day Cebu educational tour through ten stops in technology, hospitality, heritage, and astronomy."
+    />
+    <link rel="icon" href="/images/cebu-fieldnotes.svg" />
+    <title>Fieldnotes — A Three-Day Educational Tour of Cebu</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('educ-tour-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#111315');
+        }
+      } catch (error) {
+        console.error('Unable to load the saved theme preference.', error);
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-S4YWkOW6.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BCs6DPym.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
