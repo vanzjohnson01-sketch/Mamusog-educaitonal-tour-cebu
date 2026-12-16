@@ -1,43 +1,49 @@
 <!doctype html>
-<html lang="en" class="bg-canvas">
+<html lang="en" class="dark bg-canvas">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#eaf5ff" />
+    <meta name="theme-color" content="#050811" />
     <meta
       name="description"
-      content="Explore a three-day Cebu educational tour through ten stops in technology, hospitality, heritage, and astronomy."
+      content="Fieldnotes — A cinematic interactive travel journal and portfolio by Lizandro V. Mamusog documenting a three-day Cebu educational tour across ten destinations."
     />
-    <meta property="og:title" content="Fieldnotes — A Three-Day Educational Tour of Cebu" />
+    <meta name="author" content="Lizandro V. Mamusog" />
+    <meta property="og:title" content="Lizandro Mamusog — Exploring Immersive Cebu" />
     <meta
       property="og:description"
-      content="Visit ten Cebu locations across technology, hospitality, adventure, heritage, and astronomy."
+      content="Explore ten Cebu destinations across technology, hospitality, adventure, heritage, and astronomy."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/images/cebu-fieldnotes.svg" />
-    <meta property="og:image:alt" content="Fieldnotes from a three-day educational tour of Cebu" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Fieldnotes — A Three-Day Educational Tour of Cebu" />
-    <meta
-      name="twitter:description"
-      content="Explore a three-day Cebu educational tour through ten stops in technology, hospitality, heritage, and astronomy."
-    />
     <link rel="icon" href="/images/cebu-fieldnotes.svg" />
-    <title>Fieldnotes — A Three-Day Educational Tour of Cebu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Lizandro Mamusog — Exploring Immersive Cebu</title>
     <script>
       try {
-        const savedTheme = localStorage.getItem('educ-tour-theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        const savedTheme = localStorage.getItem('educ-tour-theme-v3');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#F8FAFC');
+        } else {
           document.documentElement.classList.add('dark');
-          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#111315');
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#050811');
         }
-      } catch (error) {
-        console.error('Unable to load the saved theme preference.', error);
+      } catch {
+        // Ignore storage restrictions
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-CqAqn5o4.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DIkWVWoe.css">
+    <script type="module" crossorigin src="/assets/index-nPcd4BiT.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-CPgXwwTL.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-BBsiJmBh.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-motion-Cv5CqInz.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-KjchRepX.css">
   </head>
   <body>
     <div id="root"></div>

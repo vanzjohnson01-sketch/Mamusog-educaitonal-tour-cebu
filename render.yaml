@@ -4,8 +4,12 @@ services:
     runtime: static
     branch: main
     autoDeployTrigger: commit
-    buildCommand: npm install && npm run build
-    staticPublishPath: dist
+    rootDir: "Thing 2"
+    buildCommand: echo "Using the prebuilt static site"
+    staticPublishPath: site
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
     headers:
       - path: /*
         name: X-Frame-Options
