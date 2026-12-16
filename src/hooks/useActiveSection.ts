@@ -1,25 +1,32 @@
 import { useEffect, useState } from 'react';
 
 export function useActiveSection(sectionIds: readonly string[]): string {
-  const [activeId, setActiveId] = useState(sectionIds[0]);
+  const [activeId, setActiveId] = useState(sectionIds[0] ?? 'home');
 
   useEffect(() => {
-    const visibility = new Map<string, boolean>();
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => visibility.set(entry.target.id, entry.isIntersecting));
-        const firstVisible = sectionIds.find((id) => visibility.get(id));
-        if (firstVisible) setActiveId(firstVisible);
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible[0]?.target.id) {
+          setActiveId(visible[0].target.id);
+        }
       },
-      { rootMargin: '-45% 0px -50% 0px' },
+      {
+        rootMargin: '-22% 0px -58% 0px',
+        threshold: [0.1, 0.35, 0.6],
+      },
     );
 
-    sectionIds.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
-
+    elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [sectionIds]);
 
